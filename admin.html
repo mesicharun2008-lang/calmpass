@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalmPass — Admin panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Lato', sans-serif; background: #FAF7F2; color: #3D3D3D; }
+
+    .header {
+      background: #534AB7; color: white;
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .header h1 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; }
+    .header a {
+      color: rgba(255,255,255,0.8); font-size: 0.85rem;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.4);
+      padding: 0.3rem 0.8rem; border-radius: 20px;
+    }
+    .header a:hover { background: rgba(255,255,255,0.1); }
+
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: white; border-radius: 12px;
+      padding: 1.2rem; box-shadow: 0 2px 12px rgba(196,181,224,0.15);
+      text-align: center;
+    }
+    .stat-card .broj { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 600; }
+    .stat-card .naziv { font-size: 0.85rem; color: #7A7A7A; margin-top: 0.2rem; }
+    .skupaj .broj { color: #534AB7; }
+    .nizek-s .broj { color: #155724; }
+    .srednji-s .broj { color: #856404; }
+    .visok-s .broj { color: #721C24; }
+
+    h2 { font-family: 'Poppins', sans-serif; font-size: 1.1rem; margin-bottom: 1rem; color: #534AB7; }
+
+    .table-wrap { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(196,181,224,0.15); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      background: #EDE9FA; color: #534AB7;
+      font-family: 'Poppins', sans-serif; font-weight: 600;
+      padding: 0.75rem 1rem; text-align: left;
+    }
+    td { padding: 0.65rem 1rem; border-bottom: 1px solid #F5F2FF; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFAFE; }
+
+    .badge {
+      display: inline-block; padding: 0.2rem 0.7rem;
+      border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+    }
+    .nizek  { background: #D4EDDA; color: #155724; }
+    .srednji { background: #FFF3CD; color: #856404; }
+    .visok  { background: #F8D7DA; color: #721C24; }
+
+    .prazno { text-align: center; padding: 3rem; color: #7A7A7A; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🧠 CalmPass — Admin panel</h1>
+  <a href="/admin/odjava">Odjava</a>
+</div>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat-card skupaj">
+      <div class="broj">{{ skupaj }}</div>
+      <div class="naziv">Skupaj odgovorov</div>
+    </div>
+    <div class="stat-card nizek-s">
+      <div class="broj">{{ nizek }}</div>
+      <div class="naziv">Nizek stres</div>
+    </div>
+    <div class="stat-card srednji-s">
+      <div class="broj">{{ srednji }}</div>
+      <div class="naziv">Srednji stres</div>
+    </div>
+    <div class="stat-card visok-s">
+      <div class="broj">{{ visok }}</div>
+      <div class="naziv">Visok stres</div>
+    </div>
+  </div>
+
+  <h2>Vsi odgovori</h2>
+
+  <div class="table-wrap">
+    {% if odgovori %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Datum</th>
+          <th>Stres</th>
+          <th>Tip učenca</th>
+          <th>Točke</th>
+          <th>Spanje</th>
+          <th>Učenje</th>
+          <th>Telefon</th>
+          <th>Šport</th>
+          <th>Počutje</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in odgovori %}
+        <tr>
+          <td>{{ o[0] }}</td>
+          <td>{{ o[1] }}</td>
+          <td><span class="badge {{ o[10] }}">{{ o[10] }}</span></td>
+          <td>{{ o[9] }}</td>
+          <td>{{ o[11] }}</td>
+          <td>{{ o[2] }}</td>
+          <td>{{ o[3] }}</td>
+          <td>{{ o[4] }}</td>
+          <td>{{ o[5] }}</td>
+          <td>{{ o[8] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="prazno">Še ni odgovorov. Deli aplikacijo in začni zbirati podatke! 🚀</div>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

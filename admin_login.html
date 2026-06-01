@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalmPass — Admin prijava</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg, #EDE9FA 0%, #FAF7F2 100%);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%; max-width: 380px;
+      box-shadow: 0 4px 24px rgba(196,181,224,0.2);
+      text-align: center;
+    }
+    h1 { font-size: 1.4rem; color: #534AB7; margin-bottom: 0.3rem; }
+    p  { font-size: 0.9rem; color: #7A7A7A; margin-bottom: 1.5rem; }
+    input {
+      width: 100%; padding: 0.8rem 1rem;
+      border: 2px solid #EDE9FA; border-radius: 10px;
+      font-family: 'Poppins', sans-serif; font-size: 0.95rem;
+      margin-bottom: 1rem; outline: none;
+    }
+    input:focus { border-color: #C4B5E0; }
+    button {
+      width: 100%; padding: 0.85rem;
+      background: #534AB7; color: white; border: none;
+      border-radius: 50px; font-family: 'Poppins', sans-serif;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #3C3489; }
+    .napaka {
+      background: #F8D7DA; color: #721C24;
+      border-radius: 8px; padding: 0.6rem 1rem;
+      font-size: 0.88rem; margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔒 Admin prijava</h1>
+    <p>CalmPass — nadzorna plošča</p>
+    {% if napaka %}
+    <div class="napaka">{{ napaka }}</div>
+    {% endif %}
+    <form method="POST">
+      <input type="password" name="geslo" placeholder="Vnesi geslo..." autofocus>
+      <button type="submit">Prijavi se</button>
+    </form>
+  </div>
+</body>
+</html>
